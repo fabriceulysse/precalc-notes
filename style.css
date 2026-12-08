@@ -1,0 +1,112 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --line: #d8dee4;
+  --link: #1f5fbf;
+  --card: #f6f8fa;
+  --c-definition: 37, 99, 235;
+  --c-theorem: 124, 58, 237;
+  --c-example: 13, 148, 136;
+  --c-warning: 220, 38, 38;
+  --c-question: 214, 110, 20;
+  --c-tip: 0, 150, 160;
+  --c-info: 8, 109, 221;
+  --c-success: 8, 150, 70;
+  --c-note: 8, 109, 221;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181d;
+    --fg: #e6e8eb;
+    --muted: #9aa4af;
+    --line: #2f343c;
+    --link: #7fb0ff;
+    --card: #1e2128;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--link); }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+img { max-width: 100%; height: auto; display: block; margin: 8px 0; border-radius: 4px; background: #fff; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 8px 0 20px; }
+h2 { font-size: 1.35rem; margin-top: 36px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 1.12rem; margin-top: 24px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0 12px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+span.math.display + br { display: none; }
+
+.site-header {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+  font-size: 0.92rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.site-header a { color: var(--fg); text-decoration: none; font-weight: 600; }
+.site-header .sep { color: var(--muted); margin: 0 4px; }
+.site-header a + .sep + a { font-weight: 400; color: var(--muted); }
+
+/* Callouts, matching the Obsidian vault's colors */
+.callout {
+  --c: var(--c-note);
+  margin: 18px 0;
+  border-left: 4px solid rgb(var(--c));
+  background: rgba(var(--c), 0.07);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+.callout .callout { margin: 10px 0 2px; }
+.callout-title { font-weight: 700; color: rgb(var(--c)); }
+.callout-title p, .callout-content > :first-child { margin-top: 0; }
+.callout-title p { margin: 0; }
+.callout-content > :last-child { margin-bottom: 0; }
+.callout-content { margin-top: 6px; }
+.callout-content ul { padding-left: 22px; }
+.callout-definition { --c: var(--c-definition); }
+.callout-theorem    { --c: var(--c-theorem); }
+.callout-example    { --c: var(--c-example); }
+.callout-warning    { --c: var(--c-warning); }
+.callout-question   { --c: var(--c-question); }
+.callout-tip        { --c: var(--c-tip); }
+.callout-info       { --c: var(--c-info); }
+.callout-success    { --c: var(--c-success); }
+
+/* Foldable callouts (e.g. proofs): click the title to open */
+.callout[data-fold] > .callout-title { cursor: pointer; user-select: none; }
+.callout[data-fold] > .callout-title p::after { content: " ▾"; font-weight: 400; }
+.callout.collapsed > .callout-title p::after { content: " ▸"; }
+.callout.collapsed > .callout-content { display: none; }
+
+.pager {
+  display: flex; justify-content: space-between; gap: 12px;
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.pager .next { text-align: right; margin-left: auto; }
+
+.lock { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin-top: 24px; }
+.lock-title { margin-top: 0; font-weight: 600; }
+.lock form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lock label { width: 100%; font-size: 0.9rem; color: var(--muted); }
+.lock input { flex: 1 1 180px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.lock button { font: inherit; padding: 8px 16px; border: 0; border-radius: 6px; background: rgb(var(--c-definition)); color: #fff; cursor: pointer; }
+.lock-error { color: rgb(var(--c-warning)); margin-bottom: 0; }
+
+@media print {
+  .site-header, .pager, .lock { display: none; }
+  .callout.collapsed > .callout-content { display: block; }
+  main { max-width: none; padding: 0; }
+  body { font-size: 12pt; background: #fff; color: #000; }
+}
