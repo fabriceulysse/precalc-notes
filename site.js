@@ -9,6 +9,33 @@
     });
   }
 
+  function setupCopy(root) {
+    root.querySelectorAll('pre').forEach(function (pre) {
+      if (pre.parentNode.classList && pre.parentNode.classList.contains('code-box')) return;
+      var box = document.createElement('div');
+      box.className = 'code-box';
+      pre.parentNode.insertBefore(box, pre);
+      box.appendChild(pre);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Copy';
+      box.insertBefore(btn, pre);
+      btn.addEventListener('click', function () {
+        var text = pre.textContent;
+        var done = function () { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy'; }, 2000); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { selectAll(pre); btn.textContent = 'Press Ctrl+C'; });
+        } else { selectAll(pre); btn.textContent = 'Press Ctrl+C'; }
+      });
+    });
+  }
+
+  function selectAll(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+
   function typeset(el) {
     if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
       MathJax.startup.promise.then(function () { return MathJax.typesetPromise([el]); });
@@ -48,12 +75,13 @@
     var lock = document.getElementById('lock');
     if (lock) lock.remove();
     setupFolds(content);
+    setupCopy(content);
     typeset(content);
   }
 
   function init() {
     var payloadEl = document.getElementById('payload');
-    if (!payloadEl) { setupFolds(document); return; }
+    if (!payloadEl) { setupFolds(document); setupCopy(document); return; }
     var payload = JSON.parse(payloadEl.textContent);
     var saved = getSaved(payload.salt);
     if (saved) {
